@@ -1,0 +1,59 @@
+<div class="min-h-screen bg-dark-50 py-8">
+  <div class="container-tight">
+    <h1 class="section-title mb-2">Payments</h1>
+    <p class="section-subtitle mb-8">View your payment history</p>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <div class="card p-6 bg-gradient-to-br from-success-50 to-success-100">
+        <p class="text-sm text-dark-600 font-medium">Total Paid</p>
+        <p class="text-4xl font-bold text-success-600 mt-2" [textContent]="'$' + totalSpent"></p>
+      </div>
+      <div class="card p-6 bg-gradient-to-br from-primary-50 to-primary-100">
+        <p class="text-sm text-dark-600 font-medium">Payments</p>
+        <p class="text-4xl font-bold text-primary-600 mt-2">{{ payments.length }}</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <div *ngIf="isLoading" class="text-center py-12">
+        <svg class="animate-spin h-12 w-12 text-primary-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+
+      <div *ngIf="!isLoading && payments.length === 0" class="text-center py-12">
+        <p class="text-dark-600">No payments yet</p>
+      </div>
+
+      <table *ngIf="!isLoading && payments.length > 0" class="w-full">
+        <thead class="bg-dark-100 border-b">
+          <tr>
+            <th class="px-6 py-4 text-left text-sm font-semibold">ID</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Amount</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Method</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Date</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          <tr *ngFor="let payment of payments">
+            <td class="px-6 py-4 text-sm">#{{ payment.id }}</td>
+            <td class="px-6 py-4 text-sm font-semibold text-success-600" [textContent]="'$' + payment.amount"></td>
+            <td class="px-6 py-4 text-sm">{{ payment.paymentMethod }}</td>
+            <td class="px-6 py-4 text-sm">{{ payment.paymentDate | date:'short' }}</td>
+            <td class="px-6 py-4 text-sm">
+              <span [ngClass]="{
+                'badge-success': payment.status === 'COMPLETED',
+                'badge-warning': payment.status === 'PENDING',
+                'badge-danger': payment.status === 'FAILED'
+              }">
+                {{ payment.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

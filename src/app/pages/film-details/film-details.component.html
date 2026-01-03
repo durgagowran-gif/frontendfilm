@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-dark-50 py-8">
+  <div class="container-tight">
+    <a routerLink="/films" class="text-primary-600 hover:text-primary-700 font-medium mb-6 inline-block">← Back to Films</a>
+
+    <div *ngIf="film" class="grid md:grid-cols-3 gap-8">
+      <!-- Poster -->
+      <div class="md:col-span-1">
+        <div class="rounded-xl overflow-hidden shadow-lg h-96 md:h-auto">
+          <img [src]="film.posterUrl" [alt]="film.title" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="md:col-span-2">
+        <h1 class="text-4xl font-bold text-dark-900 mb-4">{{ film.title }}</h1>
+
+        <!-- Meta Info -->
+        <div class="flex flex-wrap gap-4 mb-6">
+          <div class="bg-dark-100 rounded-lg px-4 py-2">
+            <p class="text-xs text-dark-600">Release Year</p>
+            <p class="font-semibold text-dark-900">{{ film.releaseYear }}</p>
+          </div>
+          <div class="bg-dark-100 rounded-lg px-4 py-2">
+            <p class="text-xs text-dark-600">Rating</p>
+            <p class="font-semibold text-dark-900">{{ film.rating }}/10</p>
+          </div>
+          <div class="bg-dark-100 rounded-lg px-4 py-2">
+            <p class="text-xs text-dark-600">Duration</p>
+            <p class="font-semibold text-dark-900">{{ film.duration }} min</p>
+          </div>
+          <div class="bg-primary-100 rounded-lg px-4 py-2">
+            <p class="text-xs text-primary-600">Price</p>
+            <p class="font-semibold text-primary-600" [textContent]="'$' + film.price"></p>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-6">
+          <h2 class="text-lg font-semibold text-dark-900 mb-3">Description</h2>
+          <p class="text-dark-700 leading-relaxed">{{ film.description || 'No description available' }}</p>
+        </div>
+
+        <!-- Categories -->
+        <div *ngIf="film.categories && film.categories.length > 0" class="mb-6">
+          <h2 class="text-lg font-semibold text-dark-900 mb-3">Categories</h2>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let cat of film.categories" class="badge-primary">{{ cat.name }}</span>
+          </div>
+        </div>
+
+        <!-- Actors -->
+        <div *ngIf="film.actors && film.actors.length > 0" class="mb-6">
+          <h2 class="text-lg font-semibold text-dark-900 mb-3">Cast</h2>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let actor of film.actors" class="bg-accent-100 text-accent-700 px-3 py-1 rounded-lg text-sm">
+              {{ actor.name }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-4 mt-8">
+          <button (click)="rentFilm()" class="btn-primary" [textContent]="'Rent Now - $' + film.price">
+          </button>
+          <a routerLink="/films" class="btn-secondary">
+            Browse More Films
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!film && !isLoading" class="text-center py-12">
+      <h2 class="text-2xl font-semibold text-dark-900 mb-4">Film not found</h2>
+      <a routerLink="/films" class="btn-primary inline-block">Go back to Films</a>
+    </div>
+
+    <div *ngIf="isLoading" class="text-center py-12">
+      <svg class="animate-spin h-12 w-12 text-primary-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </div>
+  </div>
+</div>

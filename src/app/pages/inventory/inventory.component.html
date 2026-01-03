@@ -1,0 +1,90 @@
+<div class="min-h-screen bg-dark-50 py-8">
+  <div class="container-tight">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="section-title">Inventory Management</h1>
+        <p class="section-subtitle">Manage film stock across stores</p>
+      </div>
+      <button (click)="openForm()" class="btn-primary">
+        + Add Stock
+      </button>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <div *ngIf="isLoading" class="text-center py-12">
+        <svg class="animate-spin h-12 w-12 text-primary-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+
+      <table *ngIf="!isLoading && inventories.length > 0" class="w-full">
+        <thead class="bg-dark-100 border-b">
+          <tr>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Film ID</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Store ID</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Quantity</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Reserved</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold">Available</th>
+            <th class="px-6 py-4 text-center text-sm font-semibold">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          <tr *ngFor="let inv of inventories">
+            <td class="px-6 py-4 text-sm">{{ inv.filmId }}</td>
+            <td class="px-6 py-4 text-sm">{{ inv.storeId }}</td>
+            <td class="px-6 py-4 text-sm font-semibold">{{ inv.quantity }}</td>
+            <td class="px-6 py-4 text-sm text-warning-600">{{ inv.reservedQuantity }}</td>
+            <td class="px-6 py-4 text-sm text-success-600 font-semibold">{{ inv.quantity - (inv.reservedQuantity || 0) }}</td>
+            <td class="px-6 py-4 text-center">
+              <button (click)="deleteInventory(inv.id)" class="btn-sm bg-danger-600 text-white hover:bg-danger-700">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!isLoading && inventories.length === 0" class="text-center py-12">
+        <p class="text-dark-600">No inventory items. Add your first stock!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Form -->
+  <div *ngIf="showForm" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full">
+      <div class="border-b border-dark-200 px-8 py-6 flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-dark-900">Add Stock</h2>
+        <button (click)="closeForm()" class="text-dark-500 hover:text-dark-700 text-2xl">✕</button>
+      </div>
+
+      <div class="px-8 py-6 space-y-6">
+        <div>
+          <label class="label-text">Film ID *</label>
+          <input type="number" [(ngModel)]="formData.filmId" class="input-field" placeholder="1" />
+        </div>
+
+        <div>
+          <label class="label-text">Store *</label>
+          <select [(ngModel)]="formData.storeId" class="input-field">
+            <option [value]="null">Select Store</option>
+            <option *ngFor="let store of stores" [value]="store.id">
+              {{ store.name }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label class="label-text">Quantity *</label>
+          <input type="number" [(ngModel)]="formData.quantity" class="input-field" placeholder="10" />
+        </div>
+
+        <div class="flex gap-4 pt-6 border-t border-dark-200">
+          <button (click)="saveInventory()" class="btn-primary flex-1">Add</button>
+          <button (click)="closeForm()" class="btn-secondary flex-1">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

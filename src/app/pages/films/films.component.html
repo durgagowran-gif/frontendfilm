@@ -1,0 +1,285 @@
+<div class="min-h-screen bg-dark-50 py-8">
+  <div class="container-tight">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="section-title">Browse Films</h1>
+      <p class="section-subtitle">Find your next favorite movie from our extensive collection</p>
+    </div>
+
+    <div class="grid lg:grid-cols-4 gap-8">
+      <!-- Sidebar Filters (Desktop) -->
+      <aside class="hidden lg:block">
+        <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-lg font-bold text-dark-900">Filters</h2>
+            <button (click)="resetFilters()" class="text-primary-600 hover:text-primary-700 text-sm font-medium">
+              Reset
+            </button>
+          </div>
+
+          <!-- Search -->
+          <div class="mb-6">
+            <label class="label-text">Search Title</label>
+            <input
+              type="text"
+              [(ngModel)]="searchTitle"
+              (change)="applyFilters()"
+              class="input-field"
+              placeholder="Search films..."
+            />
+          </div>
+
+          <!-- Category Filter -->
+          <div class="mb-6">
+            <label class="label-text">Category</label>
+            <select
+              [(ngModel)]="selectedCategory"
+              (change)="applyFilters()"
+              class="input-field"
+            >
+              <option [value]="null">All Categories</option>
+              <option *ngFor="let cat of categories" [value]="cat.categoryId">
+                {{ cat.name }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Language Filter -->
+          <div class="mb-6">
+            <label class="label-text">Language</label>
+            <select
+              [(ngModel)]="selectedLanguage"
+              (change)="applyFilters()"
+              class="input-field"
+            >
+              <option [value]="null">All Languages</option>
+              <option *ngFor="let lang of languages" [value]="lang.languageId">
+                {{ lang.languageName }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Actor Filter -->
+          <div class="mb-6">
+            <label class="label-text">Actor</label>
+            <select
+              [(ngModel)]="selectedActor"
+              (change)="applyFilters()"
+              class="input-field"
+            >
+              <option [value]="null">All Actors</option>
+              <option *ngFor="let actor of actors" [value]="actor.actorId">
+                {{ actor.firstName }} {{ actor.lastName }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="mb-6">
+            <label class="label-text">Rating: {{ minRating }} - {{ maxRating }}</label>
+            <div class="space-y-2">
+              <input
+                type="range"
+                [(ngModel)]="minRating"
+                (change)="applyFilters()"
+                min="0"
+                max="10"
+                step="0.5"
+                class="w-full"
+              />
+              <input
+                type="range"
+                [(ngModel)]="maxRating"
+                (change)="applyFilters()"
+                min="0"
+                max="10"
+                step="0.5"
+                class="w-full"
+              />
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="mb-6">
+            <label class="label-text">Price: ${{ minPrice }} - ${{ maxPrice }}</label>
+            <div class="space-y-2">
+              <input
+                type="range"
+                [(ngModel)]="minPrice"
+                (change)="applyFilters()"
+                min="0"
+                max="10"
+                step="0.5"
+                class="w-full"
+              />
+              <input
+                type="range"
+                [(ngModel)]="maxPrice"
+                (change)="applyFilters()"
+                min="0"
+                max="10"
+                step="0.5"
+                class="w-full"
+              />
+            </div>
+          </div>
+
+          <!-- Year Filter -->
+          <div class="mb-6">
+            <label class="label-text">Year</label>
+            <input
+              type="number"
+              [(ngModel)]="selectedYear"
+              (change)="applyFilters()"
+              class="input-field"
+              placeholder="e.g., 2023"
+            />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="lg:col-span-3">
+        <!-- Mobile Filter Toggle -->
+        <button
+          (click)="toggleFilters()"
+          class="lg:hidden mb-6 btn-secondary w-full"
+        >
+          {{ showFilters ? '✕ Hide' : '⚙️ Show' }} Filters
+        </button>
+
+        <!-- Mobile Filters -->
+        <div *ngIf="showFilters" class="lg:hidden bg-white rounded-xl shadow-md p-6 mb-8">
+          <!-- Search -->
+          <div class="mb-4">
+            <label class="label-text">Search Title</label>
+            <input
+              type="text"
+              [(ngModel)]="searchTitle"
+              (change)="applyFilters()"
+              class="input-field"
+              placeholder="Search films..."
+            />
+          </div>
+
+          <!-- Category Filter -->
+          <div class="mb-4">
+            <label class="label-text">Category</label>
+            <select
+              [(ngModel)]="selectedCategory"
+              (change)="applyFilters()"
+              class="input-field"
+            >
+              <option [value]="null">All Categories</option>
+              <option *ngFor="let cat of categories" [value]="cat.categoryId">
+                {{ cat.name }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Language Filter -->
+          <div class="mb-4">
+            <label class="label-text">Language</label>
+            <select
+              [(ngModel)]="selectedLanguage"
+              (change)="applyFilters()"
+              class="input-field"
+            >
+              <option [value]="null">All Languages</option>
+              <option *ngFor="let lang of languages" [value]="lang.languageId">
+                {{ lang.languageName }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Actor Filter -->
+          <div class="mb-4">
+            <label class="label-text">Actor</label>
+            <select
+              [(ngModel)]="selectedActor"
+              (change)="applyFilters()"
+              class="input-field"
+            >
+              <option [value]="null">All Actors</option>
+              <option *ngFor="let actor of actors" [value]="actor.actorId">
+                {{ actor.firstName }} {{ actor.lastName }}
+              </option>
+            </select>
+          </div>
+
+          <button (click)="resetFilters()" class="w-full btn-secondary mt-4">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Films Grid -->
+        <div *ngIf="isLoading" class="text-center py-12">
+          <div class="inline-block">
+            <svg class="animate-spin h-12 w-12 text-primary-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </div>
+          <p class="mt-4 text-dark-600">Loading films...</p>
+        </div>
+
+        <div *ngIf="!isLoading && filteredFilms.length === 0" class="text-center py-12">
+          <div class="text-4xl mb-4">🎬</div>
+          <h3 class="text-xl font-semibold text-dark-900 mb-2">No films found</h3>
+          <p class="text-dark-600">Try adjusting your filters to find what you're looking for.</p>
+        </div>
+
+        <div *ngIf="!isLoading && filteredFilms.length > 0" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div *ngFor="let film of filteredFilms" class="card group overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <!-- Film Poster -->
+            <div class="relative h-64 overflow-hidden bg-dark-200">
+              <img
+                [src]="film.posterUrl"
+                [alt]="film.title"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              />
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
+                <button
+                  (click)="rentFilm(film.id)"
+                  [disabled]="rentalInProgress"
+                  class="btn-primary opacity-0 group-hover:opacity-100 transition-opacity disabled:opacity-50"
+                >
+                  {{ rentalInProgress ? 'Processing...' : 'Rent Now' }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Film Info -->
+            <div class="p-4">
+              <h3 class="font-semibold text-dark-900 text-sm mb-2 line-clamp-2">{{ film.title }}</h3>
+
+              <!-- Rating and Year -->
+              <div class="flex items-center justify-between mb-3 text-xs">
+                <span class="badge-primary">{{ film.releaseYear }}</span>
+                <div class="flex items-center">
+                  <span class="text-warning-500">★</span>
+                  <span class="text-dark-600 ml-1">{{ film.rating }}/10</span>
+                </div>
+              </div>
+
+              <!-- Category and Language -->
+              <div class="flex flex-wrap gap-1 mb-3">
+                <span *ngFor="let cat of film.categories" class="text-xs bg-primary-100 text-primary-700 px-2 py-1 rounded">
+                  {{ cat.name }}
+                </span>
+              </div>
+
+              <!-- Price and Details Button -->
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-bold text-primary-600">${{ film.price }}</span>
+                <a [routerLink]="['/films', film.id]" class="text-primary-600 hover:text-primary-700 font-medium text-sm">
+                  Details →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

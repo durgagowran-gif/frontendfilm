@@ -1,0 +1,193 @@
+<div class="min-h-screen bg-dark-50 py-8">
+  <div class="container-tight">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="section-title">Manage Films</h1>
+        <p class="section-subtitle">Add, edit, and manage your film collection</p>
+      </div>
+      <button (click)="openForm()" class="btn-primary">
+        + Add New Film
+      </button>
+    </div>
+
+    <!-- Films Table -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <div *ngIf="isLoading" class="text-center py-12">
+        <svg class="animate-spin h-12 w-12 text-primary-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+
+      <div *ngIf="!isLoading && films.length === 0" class="text-center py-12">
+        <div class="text-4xl mb-4">🎬</div>
+        <h3 class="text-xl font-semibold text-dark-900 mb-2">No films yet</h3>
+        <p class="text-dark-600 mb-6">Start by adding your first film to the collection.</p>
+        <button (click)="openForm()" class="btn-primary inline-block">
+          Add Your First Film
+        </button>
+      </div>
+
+      <div *ngIf="!isLoading && films.length > 0" class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-dark-100 border-b border-dark-200">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-dark-900">Title</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-dark-900">Year</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-dark-900">Rating</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-dark-900">Price</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-dark-900">Category</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-dark-900">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-dark-200">
+            <tr *ngFor="let film of films" class="hover:bg-dark-50 transition-colors">
+              <td class="px-6 py-4 text-sm font-medium text-dark-900">{{ film.title }}</td>
+              <td class="px-6 py-4 text-sm text-dark-600">{{ film.releaseYear }}</td>
+              <td class="px-6 py-4 text-sm">
+                <span class="badge-primary">{{ film.rating }}/10</span>
+              </td>
+              <td class="px-6 py-4 text-sm font-semibold text-primary-600">${{ film.price }}</td>
+              <td class="px-6 py-4 text-sm">
+                <span *ngFor="let cat of film.categories" class="inline-block bg-primary-100 text-primary-700 px-2 py-1 rounded text-xs mr-2">
+                  {{ cat.name }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <button (click)="openForm(film)" class="btn-sm bg-primary-600 text-white hover:bg-primary-700 mr-2">
+                  Edit
+                </button>
+                <button (click)="deleteFilm(film.id)" class="btn-sm bg-danger-600 text-white hover:bg-danger-700">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Form -->
+  <div *ngIf="showForm" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-screen overflow-y-auto">
+      <div class="sticky top-0 bg-white border-b border-dark-200 px-8 py-6 flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-dark-900">
+          {{ editingId ? 'Edit Film' : 'Add New Film' }}
+        </h2>
+        <button (click)="closeForm()" class="text-dark-500 hover:text-dark-700 text-2xl">✕</button>
+      </div>
+
+      <div class="px-8 py-6 space-y-6">
+        <!-- Title -->
+        <div>
+          <label class="label-text">Title *</label>
+          <input [(ngModel)]="formData.title" class="input-field" placeholder="Enter film title" />
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="label-text">Description</label>
+          <textarea [(ngModel)]="formData.description" class="input-field h-24 resize-none" placeholder="Enter film description"></textarea>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Release Year -->
+          <div>
+            <label class="label-text">Release Year *</label>
+            <input type="number" [(ngModel)]="formData.releaseYear" class="input-field" placeholder="2023" />
+          </div>
+
+          <!-- Duration -->
+          <div>
+            <label class="label-text">Duration (minutes)</label>
+            <input type="number" [(ngModel)]="formData.duration" class="input-field" placeholder="120" />
+          </div>
+
+          <!-- Rating -->
+          <div>
+            <label class="label-text">Rating (0-10)</label>
+            <input type="number" [(ngModel)]="formData.rating" min="0" max="10" step="0.1" class="input-field" />
+          </div>
+
+          <!-- Price -->
+          <div>
+            <label class="label-text">Price</label>
+            <input type="number" [(ngModel)]="formData.price" step="0.01" class="input-field" placeholder="4.99" />
+          </div>
+        </div>
+
+        <!-- Poster URL -->
+        <div>
+          <label class="label-text">Poster URL</label>
+          <input [(ngModel)]="formData.posterUrl" class="input-field" placeholder="https://..." />
+        </div>
+
+        <!-- Directors -->
+        <div>
+          <label class="label-text">Directors (comma-separated)</label>
+          <input [(ngModel)]="formData.directors" class="input-field" placeholder="John Doe, Jane Smith" />
+        </div>
+
+        <!-- Actors -->
+        <div>
+          <label class="label-text">Actors</label>
+          <div class="grid md:grid-cols-2 gap-3 mt-3">
+            <label *ngFor="let actor of actors" class="flex items-center">
+              <input
+                type="checkbox"
+                [checked]="selectedActors.includes(actor.id)"
+                (change)="toggleActor(actor.id)"
+                class="w-4 h-4 rounded border-dark-300 text-primary-600"
+              />
+              <span class="ml-2 text-sm text-dark-700">{{ actor.name }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <label class="label-text">Categories</label>
+          <div class="grid md:grid-cols-2 gap-3 mt-3">
+            <label *ngFor="let cat of categories" class="flex items-center">
+              <input
+                type="checkbox"
+                [checked]="selectedCategories.includes(cat.id)"
+                (change)="toggleCategory(cat.id)"
+                class="w-4 h-4 rounded border-dark-300 text-primary-600"
+              />
+              <span class="ml-2 text-sm text-dark-700">{{ cat.name }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div>
+          <label class="label-text">Languages</label>
+          <div class="grid md:grid-cols-2 gap-3 mt-3">
+            <label *ngFor="let lang of languages" class="flex items-center">
+              <input
+                type="checkbox"
+                [checked]="selectedLanguages.includes(lang.id)"
+                (change)="toggleLanguage(lang.id)"
+                class="w-4 h-4 rounded border-dark-300 text-primary-600"
+              />
+              <span class="ml-2 text-sm text-dark-700">{{ lang.name }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-4 pt-6 border-t border-dark-200">
+          <button (click)="saveFilm()" class="btn-primary flex-1">
+            {{ editingId ? 'Update Film' : 'Create Film' }}
+          </button>
+          <button (click)="closeForm()" class="btn-secondary flex-1">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

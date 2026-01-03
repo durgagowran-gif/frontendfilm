@@ -1,0 +1,110 @@
+<div class="min-h-screen bg-dark-50 py-8">
+  <div class="container-tight">
+    <h1 class="section-title mb-2">My Rentals</h1>
+    <p class="section-subtitle mb-8">View your rental history and active rentals</p>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="card p-6 bg-gradient-to-br from-primary-50 to-primary-100">
+        <p class="text-sm text-dark-600 font-medium">Active Rentals</p>
+        <p class="text-3xl font-bold text-primary-600 mt-2">{{ activeCount }}</p>
+      </div>
+      <div class="card p-6 bg-gradient-to-br from-success-50 to-success-100">
+        <p class="text-sm text-dark-600 font-medium">Completed</p>
+        <p class="text-3xl font-bold text-success-600 mt-2">{{ completedCount }}</p>
+      </div>
+      <div class="card p-6 bg-gradient-to-br from-warning-50 to-warning-100">
+        <p class="text-sm text-dark-600 font-medium">Overdue</p>
+        <p class="text-3xl font-bold text-warning-600 mt-2">{{ overdueCount }}</p>
+      </div>
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="paymentSuccess" class="mb-6 p-4 bg-success-50 border border-success-200 rounded-lg">
+      <div class="flex items-center">
+        <svg class="w-5 h-5 text-success-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+        </svg>
+        <span class="text-success-800 font-medium">Payment successful! Redirecting...</span>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="paymentError" class="mb-6 p-4 bg-danger-50 border border-danger-200 rounded-lg">
+      <div class="flex items-center">
+        <svg class="w-5 h-5 text-danger-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+        </svg>
+        <span class="text-danger-800 font-medium">{{ paymentError }}</span>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <div *ngIf="isLoading" class="text-center py-12">
+        <svg class="animate-spin h-12 w-12 text-primary-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+
+      <div *ngIf="!isLoading && rentals.length === 0" class="text-center py-12">
+        <p class="text-dark-600">No rentals yet. Start browsing films!</p>
+      </div>
+
+      <div *ngIf="!isLoading && rentals.length > 0" class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-dark-100 border-b border-dark-200">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold">Rental ID</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold">Rental Date</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold">Due Date</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold">Status</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold">Price</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold">Payment</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            <tr *ngFor="let rental of rentals">
+              <td class="px-6 py-4 text-sm">#{{ rental.id }}</td>
+              <td class="px-6 py-4 text-sm">{{ rental.rentalDate | date:'short' }}</td>
+              <td class="px-6 py-4 text-sm">{{ rental.dueDate | date:'short' }}</td>
+              <td class="px-6 py-4 text-sm">
+                <span [ngClass]="{
+                  'badge-primary': rental.status === 'ACTIVE',
+                  'badge-success': rental.status === 'RETURNED',
+                  'badge-warning': rental.status === 'OVERDUE'
+                }">
+                  {{ rental.status }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-sm font-semibold text-primary-600" [textContent]="'$' + rental.rentalPrice.toFixed(2)"></td>
+              <td class="px-6 py-4 text-sm">
+                <span *ngIf="isRentalPaid(rental.id)" class="badge-success">Paid</span>
+                <span *ngIf="!isRentalPaid(rental.id) && rental.status === 'ACTIVE'" class="badge-warning">Unpaid</span>
+                <span *ngIf="!isRentalPaid(rental.id) && rental.status !== 'ACTIVE'" class="text-dark-500">-</span>
+              </td>
+              <td class="px-6 py-4 text-sm">
+                <button
+                  *ngIf="rental.status === 'ACTIVE' && !isRentalPaid(rental.id)"
+                  (click)="openPaymentModal(rental)"
+                  class="px-4 py-2 text-sm bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors"
+                >
+                  Pay Now
+                </button>
+                <span *ngIf="rental.status !== 'ACTIVE' || isRentalPaid(rental.id)" class="text-dark-500">-</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<app-payment-modal
+  [isOpen]="isPaymentModalOpen"
+  [rental]="selectedRental"
+  (close)="closePaymentModal()"
+  (confirm)="processPayment($event)"
+></app-payment-modal>

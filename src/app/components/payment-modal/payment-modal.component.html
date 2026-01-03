@@ -1,0 +1,102 @@
+<!-- Modal Backdrop -->
+<div
+  *ngIf="isOpen"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+  (click)="onClose()"
+>
+  <!-- Modal Content -->
+  <div
+    class="bg-white rounded-xl shadow-xl w-full max-w-md mx-4"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Header -->
+    <div class="border-b border-dark-200 px-6 py-4 flex justify-between items-center">
+      <h2 class="text-lg font-bold text-dark-900">Complete Payment</h2>
+      <button
+        (click)="onClose()"
+        class="text-dark-400 hover:text-dark-600 transition-colors"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          ></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="px-6 py-6 space-y-6">
+      <!-- Rental Details -->
+      <div *ngIf="rental" class="bg-dark-50 rounded-lg p-4">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-sm text-dark-600 font-medium">Rental ID</p>
+            <p class="text-lg font-bold text-dark-900">#{{ rental.id }}</p>
+          </div>
+          <span class="badge-primary">{{ rental.status }}</span>
+        </div>
+        <div class="border-t border-dark-200 pt-3 mt-3">
+          <div class="flex justify-between mb-2">
+            <span class="text-dark-600">Due Date:</span>
+            <span class="font-semibold">{{ rental.dueDate | date:'MMM d, y' }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-dark-600">Rental Price:</span>
+            <span class="font-semibold text-primary-600" [textContent]="'$' + rental.rentalPrice.toFixed(2)"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Method Selection -->
+      <div>
+        <label class="block text-sm font-semibold text-dark-900 mb-3">Payment Method</label>
+        <div class="space-y-2">
+          <label *ngFor="let method of paymentMethods" class="flex items-center p-3 border border-dark-200 rounded-lg cursor-pointer hover:bg-dark-50 transition-colors" [class.border-primary-500]="paymentMethod === method.value" [class.bg-primary-50]="paymentMethod === method.value">
+            <input
+              type="radio"
+              [value]="method.value"
+              [(ngModel)]="paymentMethod"
+              class="w-4 h-4 accent-primary-600"
+            />
+            <span class="ml-3 font-medium text-dark-900">{{ method.label }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Amount Summary -->
+      <div *ngIf="rental" class="bg-primary-50 border border-primary-200 rounded-lg p-4">
+        <div class="flex justify-between items-center">
+          <span class="text-dark-600 font-medium">Total Amount</span>
+          <span class="text-2xl font-bold text-primary-600" [textContent]="'$' + rental.rentalPrice.toFixed(2)"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="border-t border-dark-200 px-6 py-4 flex gap-3">
+      <button
+        (click)="onClose()"
+        class="flex-1 px-6 py-3 bg-dark-200 text-dark-900 font-semibold rounded-lg hover:bg-dark-300 transition-colors"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="onConfirm()"
+        [disabled]="isProcessing"
+        class="flex-1 px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <span *ngIf="!isProcessing">Pay Now</span>
+        <span *ngIf="isProcessing" class="flex items-center justify-center">
+          <svg class="animate-spin h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Processing...
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
