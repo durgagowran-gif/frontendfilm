@@ -1,0 +1,73 @@
+.films-manage-container {
+  padding: 32px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h1 {
+    font-size: 28px;
+    margin: 0 0 32px 0;
+    color: #1976d2;
+  }
+}
+
+.form-card,
+.films-list-card {
+  margin-bottom: 32px;
+
+  mat-card-content {
+    padding: 16px;
+  }
+}
+
+.film-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.films-table-container {
+  overflow-x: auto;
+}
+
+.films-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    background: #f5f5f5;
+    font-weight: 500;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  tr:hover {
+    background: #f9f9f9;
+  }
+}

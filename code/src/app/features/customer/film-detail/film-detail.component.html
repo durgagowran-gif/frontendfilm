@@ -1,0 +1,118 @@
+<div class="film-detail-container">
+  <button mat-icon-button (click)="goBack()" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <mat-icon>error</mat-icon>
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && film" class="film-content">
+    <mat-card class="film-header-card">
+      <div class="film-header-layout">
+        <div class="film-info">
+          <h1>{{ film.title }}</h1>
+          <div class="meta-info">
+            <span class="rating" [ngClass]="'rating-' + film.rating.toLowerCase()">
+              {{ film.rating }}
+            </span>
+            <span class="year">{{ film.releaseYear }}</span>
+            <span class="duration">{{ film.length }} minutes</span>
+          </div>
+
+          <div class="description-section">
+            <h2>Description</h2>
+            <p>{{ film.description }}</p>
+          </div>
+
+          <div class="technical-details">
+            <div class="detail-row">
+              <span class="label">Rental Rate:</span>
+              <span class="value">${{ film.rentalRate.toFixed(2) }} per day</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Replacement Cost:</span>
+              <span class="value">${{ film.replacementCost.toFixed(2) }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Language:</span>
+              <span class="value">{{ film.language?.name }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Rental Duration:</span>
+              <span class="value">{{ film.rentalDuration }} days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rental-section">
+          <mat-card class="rental-card">
+            <mat-card-header>
+              <mat-card-title>Rental Information</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Rental Days</mat-label>
+                <input matInput type="number" [(ngModel)]="rentalDays" min="1" max="30">
+              </mat-form-field>
+
+              <div class="cost-breakdown">
+                <div class="cost-row">
+                  <span>Daily Rate:</span>
+                  <span>${{ film.rentalRate.toFixed(2) }}</span>
+                </div>
+                <div class="cost-row">
+                  <span>Number of Days:</span>
+                  <span>{{ rentalDays }}</span>
+                </div>
+                <div class="cost-row total">
+                  <span>Total Cost:</span>
+                  <span>${{ getTotalCost().toFixed(2) }}</span>
+                </div>
+              </div>
+
+              <button mat-raised-button color="primary" (click)="addToCart()" class="full-width">
+                <mat-icon>add_shopping_cart</mat-icon>
+                Add to Cart
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Categories -->
+    <mat-card *ngIf="film.categories && film.categories.length > 0" class="section-card">
+      <mat-card-header>
+        <mat-card-title>Categories</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-chip-set>
+          <mat-chip *ngFor="let category of film.categories" disabled>
+            {{ category.name }}
+          </mat-chip>
+        </mat-chip-set>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Actors -->
+    <mat-card *ngIf="film.actors && film.actors.length > 0" class="section-card">
+      <mat-card-header>
+        <mat-card-title>Actors</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="actors-grid">
+          <div *ngFor="let actor of film.actors" class="actor-item">
+            <mat-icon>person</mat-icon>
+            <span>{{ actor.firstName }} {{ actor.lastName }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

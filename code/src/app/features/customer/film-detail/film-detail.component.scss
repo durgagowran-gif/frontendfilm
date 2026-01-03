@@ -1,0 +1,234 @@
+.film-detail-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .back-button {
+    margin-bottom: 24px;
+  }
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 16px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.film-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.film-header-card {
+  margin-bottom: 24px;
+}
+
+.film-header-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 32px;
+  padding: 24px;
+
+  @media (max-width: 959px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.film-info {
+  h1 {
+    font-size: 32px;
+    margin: 0 0 16px 0;
+    color: #1976d2;
+  }
+
+  h2 {
+    font-size: 18px;
+    margin: 24px 0 12px 0;
+    color: #333;
+  }
+
+  p {
+    line-height: 1.6;
+    color: #666;
+    margin: 0;
+  }
+}
+
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+
+  .rating {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+
+    &.rating-g {
+      background: #c8e6c9;
+      color: #2e7d32;
+    }
+
+    &.rating-pg {
+      background: #fff9c4;
+      color: #f57f17;
+    }
+
+    &.rating-pg-13 {
+      background: #ffe0b2;
+      color: #e65100;
+    }
+
+    &.rating-r {
+      background: #ffccbc;
+      color: #bf360c;
+    }
+
+    &.rating-nc-17 {
+      background: #f8bbd0;
+      color: #880e4f;
+    }
+  }
+
+  span {
+    font-size: 14px;
+    color: #666;
+  }
+}
+
+.description-section {
+  margin-bottom: 24px;
+}
+
+.technical-details {
+  background: #f5f5f5;
+  padding: 16px;
+  border-radius: 4px;
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .label {
+      font-weight: 500;
+      color: #333;
+    }
+
+    .value {
+      color: #666;
+    }
+  }
+}
+
+.rental-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.rental-card {
+  position: sticky;
+  top: 80px;
+
+  mat-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+}
+
+.cost-breakdown {
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 4px;
+
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #666;
+
+    &.total {
+      font-weight: 500;
+      color: #1976d2;
+      font-size: 16px;
+      border-top: 2px solid #e0e0e0;
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+  }
+}
+
+.section-card {
+  margin-bottom: 24px;
+
+  mat-card-content {
+    padding: 16px;
+  }
+}
+
+.actors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+
+  .actor-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 4px;
+
+    mat-icon {
+      color: #1976d2;
+    }
+
+    span {
+      font-size: 14px;
+      color: #333;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .film-detail-container {
+    padding: 16px;
+  }
+
+  .film-header-layout {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .rental-card {
+    position: static;
+  }
+}

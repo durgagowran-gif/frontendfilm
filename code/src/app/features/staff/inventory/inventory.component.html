@@ -1,0 +1,74 @@
+<div class="inventory-container">
+  <h1>Manage Inventory</h1>
+
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>Add Inventory</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="inventoryForm" (ngSubmit)="addInventory()" class="inventory-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Film ID</mat-label>
+          <input matInput type="number" formControlName="filmId">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Store ID</mat-label>
+          <input matInput type="number" formControlName="storeId">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Quantity</mat-label>
+          <input matInput type="number" formControlName="quantity">
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit">
+          <mat-icon>add</mat-icon>
+          Add Stock
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="list-card">
+    <mat-card-header>
+      <mat-card-title>Current Inventory</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="isLoading" class="loading-spinner">
+        <mat-spinner></mat-spinner>
+      </div>
+
+      <div *ngIf="!isLoading" class="inventory-table-container">
+        <table mat-table [dataSource]="inventories" class="inventory-table">
+          <ng-container matColumnDef="filmId">
+            <th mat-header-cell>Film ID</th>
+            <td mat-cell *matCellDef="let inv">{{ inv.filmId }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="storeId">
+            <th mat-header-cell>Store ID</th>
+            <td mat-cell *matCellDef="let inv">{{ inv.storeId }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="quantity">
+            <th mat-header-cell>Quantity</th>
+            <td mat-cell *matCellDef="let inv">{{ inv.quantity }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell>Actions</th>
+            <td mat-cell *matCellDef="let inv">
+              <button mat-icon-button color="primary">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

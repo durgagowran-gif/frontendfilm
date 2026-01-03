@@ -1,0 +1,82 @@
+<ng-container *ngIf="isLoggedIn$ | async">
+  <mat-toolbar color="primary" class="app-toolbar">
+    <button mat-icon-button (click)="sidenav.toggle()" class="menu-button">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="toolbar-title">Film Rental Store</span>
+    <span class="spacer"></span>
+
+    <app-has-role role="CUSTOMER">
+      <button mat-icon-button routerLink="/cart" matTooltip="Shopping Cart">
+        <mat-icon matBadge="{{ cartCount$ | async }}" matBadgeColor="accent">
+          shopping_cart
+        </mat-icon>
+      </button>
+    </app-has-role>
+
+    <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Account">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu">
+      <span mat-menu-item disabled>{{ (user$ | async)?.name }}</span>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </mat-toolbar>
+
+  <mat-sidenav-container>
+    <mat-sidenav #sidenav mode="side" class="app-sidenav">
+      <mat-nav-list>
+        <app-has-role role="CUSTOMER">
+          <mat-list-item routerLink="/films" routerLinkActive="active" (click)="sidenav.close()">
+            <mat-icon matListItemIcon>movie</mat-icon>
+            <span matListItemTitle>Browse Films</span>
+          </mat-list-item>
+          <mat-list-item routerLink="/rentals" routerLinkActive="active" (click)="sidenav.close()">
+            <mat-icon matListItemIcon>history</mat-icon>
+            <span matListItemTitle>Rental History</span>
+          </mat-list-item>
+          <mat-list-item routerLink="/payment" routerLinkActive="active" (click)="sidenav.close()">
+            <mat-icon matListItemIcon>payment</mat-icon>
+            <span matListItemTitle>Payments</span>
+          </mat-list-item>
+        </app-has-role>
+
+        <app-has-role role="STAFF">
+          <mat-list-item routerLink="/films/manage" routerLinkActive="active" (click)="sidenav.close()">
+            <mat-icon matListItemIcon>movie_creation</mat-icon>
+            <span matListItemTitle>Manage Films</span>
+          </mat-list-item>
+          <mat-list-item routerLink="/inventory" routerLinkActive="active" (click)="sidenav.close()">
+            <mat-icon matListItemIcon>inventory_2</mat-icon>
+            <span matListItemTitle>Inventory</span>
+          </mat-list-item>
+          <mat-list-item routerLink="/rentals/manage" routerLinkActive="active" (click)="sidenav.close()">
+            <mat-icon matListItemIcon>fact_check</mat-icon>
+            <span matListItemTitle>Manage Rentals</span>
+          </mat-list-item>
+          <mat-list-item routerLink="/payment/manage" routerLinkActive="active" (click)="sidenav.close()">
+            <mat-icon matListItemIcon>receipt</mat-icon>
+            <span matListItemTitle>Manage Payments</span>
+          </mat-list-item>
+          <mat-list-item routerLink="/customers/manage" routerLinkActive="active" (click)="sidenav.close()">
+            <mat-icon matListItemIcon>manage_accounts</mat-icon>
+            <span matListItemTitle>Manage Customers</span>
+          </mat-list-item>
+        </app-has-role>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</ng-container>
+
+<ng-container *ngIf="!(isLoggedIn$ | async)">
+  <router-outlet></router-outlet>
+</ng-container>

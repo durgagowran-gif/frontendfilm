@@ -1,0 +1,119 @@
+<div class="films-container">
+  <div class="films-header">
+    <h1>Browse Films</h1>
+  </div>
+
+  <!-- Filters -->
+  <mat-card class="filters-card">
+    <mat-card-header>
+      <mat-card-title>Filters</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="filterForm" (ngSubmit)="applyFilters()" class="filter-form">
+        <div class="filter-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Search</mat-label>
+            <input matInput
+                   formControlName="searchTerm"
+                   (input)="applyFilters()"
+                   placeholder="Search films...">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Language</mat-label>
+            <mat-select formControlName="selectedLanguage" (selectionChange)="applyFilters()">
+              <mat-option value="">All Languages</mat-option>
+              <mat-option *ngFor="let lang of languages" [value]="lang.languageId">
+                {{ lang.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Max Price</mat-label>
+            <input matInput
+                   type="number"
+                   formControlName="maxPrice"
+                   (input)="applyFilters()"
+                   placeholder="Max rental rate">
+            <mat-icon matSuffix>attach_money</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Release Year From</mat-label>
+            <input matInput
+                   type="number"
+                   formControlName="minYear"
+                   (input)="applyFilters()"
+                   placeholder="Year">
+            <mat-icon matSuffix>calendar_today</mat-icon>
+          </mat-form-field>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    <mat-icon>error</mat-icon>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- Films Grid -->
+  <div *ngIf="!isLoading && filteredFilms.length > 0" class="films-grid">
+    <mat-card *ngFor="let film of filteredFilms" class="film-card">
+      <div class="film-header">
+        <h3>{{ film.title }}</h3>
+        <span class="rating" [ngClass]="'rating-' + film.rating.toLowerCase()">
+          {{ film.rating }}
+        </span>
+      </div>
+
+      <div class="film-meta">
+        <span class="year">{{ film.releaseYear }}</span>
+        <span class="duration">{{ film.length }} min</span>
+      </div>
+
+      <p class="description">{{ film.description | slice:0:100 }}...</p>
+
+      <div class="categories" *ngIf="film.categories && film.categories.length > 0">
+        <mat-chip-set>
+          <mat-chip *ngFor="let category of film.categories | slice:0:2" disabled>
+            {{ category.name }}
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div class="language" *ngIf="film.language">
+        <mat-icon>language</mat-icon>
+        <span>{{ film.language.name }}</span>
+      </div>
+
+      <div class="film-footer">
+        <span class="price">${{ film.rentalRate.toFixed(2) }}</span>
+        <div class="actions">
+          <button mat-stroked-button (click)="viewDetails(film.filmId)">
+            <mat-icon>info</mat-icon>
+            Details
+          </button>
+          <button mat-raised-button color="primary" (click)="addToCart(film)">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- No Results -->
+  <div *ngIf="!isLoading && filteredFilms.length === 0" class="no-results">
+    <mat-icon>movie_not_interested</mat-icon>
+    <p>No films found matching your criteria</p>
+  </div>
+</div>
